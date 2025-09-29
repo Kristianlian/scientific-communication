@@ -1,0 +1,108 @@
+---
+title: "Workshop 1"
+format: html
+editor_options: 
+  chunk_output_type: console
+---
+
+
+
+```{r}
+library(remotes); library(tidyverse)
+
+install_github("dhammarstrom/exscidata")
+
+library(exscidata)
+
+d <- exscidata::millward
+
+
+
+```
+
+```{r}
+set.seed(1)
+
+
+d %>%
+        ggplot(aes(group, protein_synthesis, 
+                   shape = group,
+                   fill = group,
+                   alpha = RNA,
+                   color = group)) +
+        
+        geom_boxplot(width = 0.3) +
+        
+        geom_point(position = position_jitter(width = 0.1)) +
+        
+        scale_color_manual(values = c("orchid", "green")) +
+        scale_y_continuous(limits = c(0, 0.25),
+                           expand = c(0,0)) +
+       # scale_alpha_manual(values = c(0.2, 0.8)) #does not work
+        scale_fill_manual(values = c("darkblue", "orange")) +
+        scale_x_discrete(label = c("some other", "label"))
+
+d %>% 
+        ggplot(aes(RNA, protein_synthesis)) + 
+        geom_point() +
+        facet_wrap( ~ group, ncol = 1)
+
+```
+
+
+```{r}
+# RNA ug mg-1
+# protein synthesis KS day-1
+
+library(ggtext)
+
+d %>% 
+        ggplot(aes(RNA, protein_synthesis, color = group)) +
+        
+        geom_point()+
+        
+        theme_classic() +
+        
+        labs(x = "RNA content (&mu;g mg<sup>-1</sup>)",
+             y = "Protein synthesis (k<sub>s</sub> day<sup>-1</sup>)") +
+        
+        annotate("text",
+                 x = 6,
+                 y = 0.15,
+                 label = "Group A") +
+        annotate("curve",
+                 x = 6.5,
+                 xend = 8.4,
+                 y = 0.148,
+                 yend = 0.12,
+                 arrow = arrow(),
+                 curvature = -0.2) +
+        
+        
+                annotate("text",
+                 x = 13,
+                 y = 0.05,
+                 label = "Group B") +
+        annotate("curve",
+                 x = 12.5,
+                 xend = 11,
+                 y = 0.05,
+                 yend = 0.08,
+                 arrow = arrow(),
+                 curvature = -0.2) +
+        
+        scale_x_continuous(limits = c(0, 15),
+                           expand = c(0,0)) +
+        scale_y_continuous(limits = c(0, 0.25),
+                           expand = c(0,0)) +
+        
+        theme(axis.title = element_markdown(),
+              legend.position = "none") 
+
+
+```
+
+fell out abit during this lesson, but all the code and solutions can be found in the course repository. 
+
+
+
